@@ -10578,6 +10578,267 @@
       "values": [
         7
       ]
+    },
+    {
+      "line": 5853,
+      "name": "lrSuspensionAtMerits",
+      "words": [
+        "1",
+        "3",
+        "4 1"
+      ],
+      "values": [
+        1,
+        2,
+        3,
+        401
+      ]
+    },
+    {
+      "line": 6648,
+      "name": "lrReconciliationGround",
+      "words": [
+        "4"
+      ],
+      "values": [
+        4
+      ]
+    },
+    {
+      "line": 6360,
+      "name": "lrReconciliationAtMerits",
+      "words": [
+        "може зупинити розгляд справи"
+      ],
+      "values": [
+        240
+      ]
+    },
+    {
+      "line": 6076,
+      "name": "lrAbsentHeardWithout",
+      "words": [
+        "повторної неявки в судове засідання учасника справи",
+        "крім відповідача"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 6088,
+      "name": "lrAbsentClaimLeft",
+      "words": [
+        "суд залишає позовну заяву без розгляду"
+      ],
+      "values": [
+        5
+      ]
+    },
+    {
+      "line": 4623,
+      "name": "lrOrderReviewDays",
+      "words": [
+        "п'яти"
+      ],
+      "values": [
+        5
+      ]
+    },
+    {
+      "line": 4578,
+      "name": "lrOrderRefusalDays",
+      "words": [
+        "десяти"
+      ],
+      "values": [
+        10
+      ]
+    },
+    {
+      "line": 6085,
+      "name": "lrDefaultMust",
+      "words": [
+        "постановляє заочне рішення"
+      ],
+      "values": [
+        223
+      ]
+    },
+    {
+      "line": 7692,
+      "name": "lrDefaultMay",
+      "words": [
+        "може ухвалити заочне рішення"
+      ],
+      "values": [
+        280
+      ]
+    },
+    {
+      "line": 5379,
+      "name": "lrJoinderUntil",
+      "words": [
+        "до початку підготовчого засідання"
+      ],
+      "values": [
+        188
+      ]
+    },
+    {
+      "line": 5544,
+      "name": "lrJoinderInHearing",
+      "words": [
+        "об'єднання справ"
+      ],
+      "values": [
+        197
+      ]
+    },
+    {
+      "line": 5025,
+      "name": "lrNoResponseDecides",
+      "words": [
+        "суд вирішує справу"
+      ],
+      "values": [
+        178
+      ]
+    },
+    {
+      "line": 5463,
+      "name": "lrNoResponseMay",
+      "words": [
+        "суд має право вирішити спір"
+      ],
+      "values": [
+        191
+      ]
+    },
+    {
+      "line": 2623,
+      "name": "lrQuestionsTo",
+      "words": [
+        "десяти",
+        "іншому учаснику справи"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 2626,
+      "name": "lrAnswerOnlyTo",
+      "words": [
+        "позивачем"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 7509,
+      "name": "lrChildTravelSimplified",
+      "words": [
+        "3"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 7548,
+      "name": "lrFamilyNotSimplified",
+      "words": [
+        "що виникають з сімейних відносин"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 12719,
+      "name": "lrLateWritLeft",
+      "words": [
+        "залишається без розгляду"
+      ],
+      "values": [
+        483
+      ]
+    },
+    {
+      "line": 12821,
+      "name": "lrLateWritRefused",
+      "words": [
+        "пропущено встановлений строк для звернення за видачею виконавчого листа"
+      ],
+      "values": [
+        486
+      ]
+    },
+    {
+      "line": 10254,
+      "name": "lrCassationOpenedByPanel",
+      "words": [
+        "колегія суддів у складі трьох суддів"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 10311,
+      "name": "lrCassationOpenedByJudge",
+      "words": [
+        "суддя доповідач"
+      ],
+      "values": [
+        7
+      ]
+    },
+    {
+      "line": 13286,
+      "name": "lrTransitionalRange",
+      "words": [
+        "6",
+        "9"
+      ],
+      "values": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "line": 12473,
+      "name": "lrArbitrationToKyiv",
+      "words": [
+        "юрисдикція якого поширюється на місто київ"
+      ],
+      "values": [
+        475
+      ]
+    },
+    {
+      "line": 878,
+      "name": "lrArbitrationAtSeat",
+      "words": [
+        "апеляційними загальними судами за місцезнаходженням арбітражу"
+      ],
+      "values": [
+        23
+      ]
+    },
+    {
+      "line": 13361,
+      "name": "lrDuplicateWritAppeal",
+      "words": [
+        "ухвала про видачу чи відмову у видачі дубліката виконавчого документа"
+      ],
+      "values": [
+        1704
+      ]
     }
   ],
   "guards": [],
@@ -10585,7 +10846,7 @@
   "counts": {
     "reference": 429,
     "selfReference": 423,
-    "pin": 29
+    "pin": 54
   },
   "tallies": {
     "byKind": {

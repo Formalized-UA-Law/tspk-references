@@ -934,6 +934,56 @@ def orderResidenceInfoPartsNamed : List Nat := [5, 6]
 def videoActsParagraphNamed : List Nat := [2, 3]
 /-- Line 5907: 7. -/
 def videoActsPart : List Nat := [7]
+/-- Line 5853: 1 / 3 / 4 1. -/
+def lrSuspensionAtMerits : List Nat := [1, 2, 3, 401]
+/-- Line 6648: 4. -/
+def lrReconciliationGround : List Nat := [4]
+/-- Line 6360: може зупинити розгляд справи. -/
+def lrReconciliationAtMerits : List Nat := [240]
+/-- Line 6076: повторної неявки в судове засідання учасника справи / крім відповідача. -/
+def lrAbsentHeardWithout : List Nat := [3]
+/-- Line 6088: суд залишає позовну заяву без розгляду. -/
+def lrAbsentClaimLeft : List Nat := [5]
+/-- Line 4623: п'яти. -/
+def lrOrderReviewDays : List Nat := [5]
+/-- Line 4578: десяти. -/
+def lrOrderRefusalDays : List Nat := [10]
+/-- Line 6085: постановляє заочне рішення. -/
+def lrDefaultMust : List Nat := [223]
+/-- Line 7692: може ухвалити заочне рішення. -/
+def lrDefaultMay : List Nat := [280]
+/-- Line 5379: до початку підготовчого засідання. -/
+def lrJoinderUntil : List Nat := [188]
+/-- Line 5544: об'єднання справ. -/
+def lrJoinderInHearing : List Nat := [197]
+/-- Line 5025: суд вирішує справу. -/
+def lrNoResponseDecides : List Nat := [178]
+/-- Line 5463: суд має право вирішити спір. -/
+def lrNoResponseMay : List Nat := [191]
+/-- Line 2623: десяти / іншому учаснику справи. -/
+def lrQuestionsTo : List Nat := [1]
+/-- Line 2626: позивачем. -/
+def lrAnswerOnlyTo : List Nat := [2]
+/-- Line 7509: 3. -/
+def lrChildTravelSimplified : List Nat := [3]
+/-- Line 7548: що виникають з сімейних відносин. -/
+def lrFamilyNotSimplified : List Nat := [1]
+/-- Line 12719: залишається без розгляду. -/
+def lrLateWritLeft : List Nat := [483]
+/-- Line 12821: пропущено встановлений строк для звернення за видачею виконавчого листа. -/
+def lrLateWritRefused : List Nat := [486]
+/-- Line 10254: колегія суддів у складі трьох суддів. -/
+def lrCassationOpenedByPanel : List Nat := [1]
+/-- Line 10311: суддя доповідач. -/
+def lrCassationOpenedByJudge : List Nat := [7]
+/-- Line 13286: 6 / 9. -/
+def lrTransitionalRange : List Nat := [6, 7, 8, 9]
+/-- Line 12473: юрисдикція якого поширюється на місто київ. -/
+def lrArbitrationToKyiv : List Nat := [475]
+/-- Line 878: апеляційними загальними судами за місцезнаходженням арбітражу. -/
+def lrArbitrationAtSeat : List Nat := [23]
+/-- Line 13361: ухвала про видачу чи відмову у видачі дубліката виконавчого документа. -/
+def lrDuplicateWritAppeal : List Nat := [1704]
 
 theorem reference_count : references.length = 429 := rfl
 theorem self_reference_count : selfReferences.length = 423 := rfl
@@ -998,6 +1048,30 @@ under part six; article 212 names part three for the acts part seven describes. 
 theorem named_parts_differ_from_where_the_rule_stands :
     residenceInfoPartNamed ≠ registryRequestPart ∧ residenceInfoPartNamed = demographicRegisterPart ∧
       videoActsParagraphNamed.getLast? ≠ videoActsPart.head? := by
+  decide
+
+/-- The closed list of grounds for suspension at the merits stage leaves out ground four,
+which article 240 allows at that stage. -/
+theorem reconciliation_is_outside_the_closed_list :
+    lrReconciliationGround.all (fun p => !lrSuspensionAtMerits.contains p) = true ∧ lrReconciliationAtMerits = [240] := by
+  decide
+
+/-- Five days to review an application for a court order, ten to refuse it. -/
+theorem refusal_has_a_longer_term :
+    (lrOrderReviewDays.zip lrOrderRefusalDays).all (fun p => decide (p.1 < p.2)) = true := by
+  decide
+
+/-- The transitional range «6–9» runs over point 8, which is excluded. -/
+theorem transitional_range_covers_point_eight : lrTransitionalRange.contains 8 = true := by
+  decide
+
+/-- Wordings of the linear read of the whole Code. -/
+theorem linear_read_wordings :
+    lrAbsentHeardWithout = [3] ∧ lrAbsentClaimLeft = [5] ∧ lrDefaultMust = [223] ∧ lrDefaultMay = [280] ∧ lrJoinderUntil = [188] ∧
+      lrJoinderInHearing = [197] ∧ lrNoResponseDecides = [178] ∧ lrNoResponseMay = [191] ∧ lrQuestionsTo = [1] ∧ lrAnswerOnlyTo = [2] ∧
+      lrChildTravelSimplified = [3] ∧ lrFamilyNotSimplified = [1] ∧ lrLateWritLeft = [483] ∧ lrLateWritRefused = [486] ∧
+      lrCassationOpenedByPanel = [1] ∧ lrCassationOpenedByJudge = [7] ∧ lrArbitrationToKyiv = [475] ∧ lrArbitrationAtSeat = [23] ∧
+      lrDuplicateWritAppeal = [1704] := by
   decide
 
 end TspkReferences.Generated
