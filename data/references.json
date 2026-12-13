@@ -10480,6 +10480,40 @@
         8,
         10
       ]
+    },
+    {
+      "line": 8025,
+      "name": "advocateAlways",
+      "words": [
+        "1",
+        "9",
+        "10"
+      ],
+      "values": [
+        1,
+        9,
+        10
+      ]
+    },
+    {
+      "line": 8001,
+      "name": "psychiatricPoint",
+      "words": [
+        "9"
+      ],
+      "values": [
+        9
+      ]
+    },
+    {
+      "line": 8760,
+      "name": "advocateOrRepresentative",
+      "words": [
+        "адвоката чи законного представника"
+      ],
+      "values": [
+        341
+      ]
     }
   ],
   "guards": [],
@@ -10487,7 +10521,7 @@
   "counts": {
     "reference": 429,
     "selfReference": 423,
-    "pin": 20
+    "pin": 23
   },
   "tallies": {
     "byKind": {

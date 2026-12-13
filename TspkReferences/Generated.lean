@@ -916,6 +916,12 @@ def mayNotApplyAgain : List Nat := [3, 4, 5, 6]
 def refusalOutsidePartOne : List Nat := [9]
 /-- Line 4602: 8 / десяти. -/
 def transferPart : List Nat := [8, 10]
+/-- Line 8025: 1 / 9 / 10. -/
+def advocateAlways : List Nat := [1, 9, 10]
+/-- Line 8001: 9. -/
+def psychiatricPoint : List Nat := [9]
+/-- Line 8760: адвоката чи законного представника. -/
+def advocateOrRepresentative : List Nat := [341]
 
 theorem reference_count : references.length = 429 := rfl
 theorem self_reference_count : selfReferences.length = 423 := rfl
@@ -967,6 +973,12 @@ theorem claim_term_stands_in_another_part : claimTermPartNamed.head? = some 3 �
 /-- A claim filed with the wrong court is refused under point 9 of part one of article 165 and
 sent to the right court under part eight of the same article. -/
 theorem wrong_court_is_named_twice : refusalPoint9 = [9] ∧ transferPart.head? = some 8 := by
+  decide
+
+/-- Compulsory psychiatric care is point 9 of part two of article 293, one of the points for
+which part five asks for an advocate; article 341 speaks of «an advocate or a lawful representative». -/
+theorem psychiatric_care_is_among_the_advocate_points :
+    psychiatricPoint.all (advocateAlways.contains ·) = true ∧ advocateOrRepresentative = [341] := by
   decide
 
 end TspkReferences.Generated

@@ -69,11 +69,14 @@ PINS = [
      ("3", "6"), (3, 4, 5, 6)),
     (4605, "refusalOutsidePartOne", r"^(\d) у разі якщо отримана судом інформація не дає можливості встановити .* суд відмовляє у видачі судового наказу$", ("9",), (9,)),
     (4602, "transferPart", r"^(\d) якщо за результатами розгляду отриманих судом відомостей про місцезнаходження боржника юридичної особи або фізичної особи підприємця буде встановлено що заява про видачу судового наказу не підсудна цьому суду суд не пізніше (\S+) днів з дня надходження заяви постановляє ухвалу про передачу заяви", ("8", "десяти"), (8, 10)),
+    (8025, "advocateAlways", r"^5 у випадках встановлених пунктами (1) (9) і (10) частини другої цієї статті розгляд справ проводиться судом за обов.?язковою участю адвоката особи", ("1", "9", "10"), (1, 9, 10)),
+    (8001, "psychiatricPoint", r"^(9) надання особі психіатричної допомоги в примусовому порядку$", ("9",), (9,)),
+    (8760, "advocateOrRepresentative", r"з обов.?язковою участю прокурора лікаря психіатра представника закладу з надання психіатричної допомоги який подав заяву (адвоката чи законного представника) особи", ("адвоката чи законного представника",), (341,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = []
 
-EXPECTED_COUNTS = {'reference': 429, 'selfReference': 423, 'pin': 20}
+EXPECTED_COUNTS = {'reference': 429, 'selfReference': 423, 'pin': 23}
 EXPECTED_TALLIES = {'byKind': {'article': 167, 'bareArticle': 26, 'other': 33, 'part': 147, 'point': 56},
  'notInForce': [],
  'anchorMissing': [],
@@ -100,6 +103,12 @@ EXTRA_LEAN = [
     "/-- A claim filed with the wrong court is refused under point 9 of part one of article 165 and",
     "sent to the right court under part eight of the same article. -/",
     "theorem wrong_court_is_named_twice : refusalPoint9 = [9] ∧ transferPart.head? = some 8 := by",
+    "  decide",
+    "",
+    "/-- Compulsory psychiatric care is point 9 of part two of article 293, one of the points for",
+    "which part five asks for an advocate; article 341 speaks of «an advocate or a lawful representative». -/",
+    "theorem psychiatric_care_is_among_the_advocate_points :",
+    "    psychiatricPoint.all (advocateAlways.contains ·) = true ∧ advocateOrRepresentative = [341] := by",
     "  decide",
     "",
 ]
