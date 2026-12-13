@@ -10514,6 +10514,70 @@
       "values": [
         341
       ]
+    },
+    {
+      "line": 5286,
+      "name": "residenceInfoPartNamed",
+      "words": [
+        "восьмою"
+      ],
+      "values": [
+        8
+      ]
+    },
+    {
+      "line": 5334,
+      "name": "registryRequestPart",
+      "words": [
+        "6"
+      ],
+      "values": [
+        6
+      ]
+    },
+    {
+      "line": 5340,
+      "name": "demographicRegisterPart",
+      "words": [
+        "8"
+      ],
+      "values": [
+        8
+      ]
+    },
+    {
+      "line": 4623,
+      "name": "orderResidenceInfoPartsNamed",
+      "words": [
+        "п'ятою",
+        "шостою"
+      ],
+      "values": [
+        5,
+        6
+      ]
+    },
+    {
+      "line": 5916,
+      "name": "videoActsParagraphNamed",
+      "words": [
+        "другим",
+        "третьої"
+      ],
+      "values": [
+        2,
+        3
+      ]
+    },
+    {
+      "line": 5907,
+      "name": "videoActsPart",
+      "words": [
+        "7"
+      ],
+      "values": [
+        7
+      ]
     }
   ],
   "guards": [],
@@ -10521,7 +10585,7 @@
   "counts": {
     "reference": 429,
     "selfReference": 423,
-    "pin": 23
+    "pin": 29
   },
   "tallies": {
     "byKind": {

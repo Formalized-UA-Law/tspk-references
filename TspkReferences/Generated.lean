@@ -922,6 +922,18 @@ def advocateAlways : List Nat := [1, 9, 10]
 def psychiatricPoint : List Nat := [9]
 /-- Line 8760: адвоката чи законного представника. -/
 def advocateOrRepresentative : List Nat := [341]
+/-- Line 5286: восьмою. -/
+def residenceInfoPartNamed : List Nat := [8]
+/-- Line 5334: 6. -/
+def registryRequestPart : List Nat := [6]
+/-- Line 5340: 8. -/
+def demographicRegisterPart : List Nat := [8]
+/-- Line 4623: п'ятою / шостою. -/
+def orderResidenceInfoPartsNamed : List Nat := [5, 6]
+/-- Line 5916: другим / третьої. -/
+def videoActsParagraphNamed : List Nat := [2, 3]
+/-- Line 5907: 7. -/
+def videoActsPart : List Nat := [7]
 
 theorem reference_count : references.length = 429 := rfl
 theorem self_reference_count : selfReferences.length = 423 := rfl
@@ -979,6 +991,13 @@ theorem wrong_court_is_named_twice : refusalPoint9 = [9] ∧ transferPart.head? 
 which part five asks for an advocate; article 341 speaks of «an advocate or a lawful representative». -/
 theorem psychiatric_care_is_among_the_advocate_points :
     psychiatricPoint.all (advocateAlways.contains ·) = true ∧ advocateOrRepresentative = [341] := by
+  decide
+
+/-- Article 187 names its part eight (the register) for the information the court asks for
+under part six; article 212 names part three for the acts part seven describes. -/
+theorem named_parts_differ_from_where_the_rule_stands :
+    residenceInfoPartNamed ≠ registryRequestPart ∧ residenceInfoPartNamed = demographicRegisterPart ∧
+      videoActsParagraphNamed.getLast? ≠ videoActsPart.head? := by
   decide
 
 end TspkReferences.Generated

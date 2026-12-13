@@ -72,11 +72,17 @@ PINS = [
     (8025, "advocateAlways", r"^5 у випадках встановлених пунктами (1) (9) і (10) частини другої цієї статті розгляд справ проводиться судом за обов.?язковою участю адвоката особи", ("1", "9", "10"), (1, 9, 10)),
     (8001, "psychiatricPoint", r"^(9) надання особі психіатричної допомоги в примусовому порядку$", ("9",), (9,)),
     (8760, "advocateOrRepresentative", r"з обов.?язковою участю прокурора лікаря психіатра представника закладу з надання психіатричної допомоги який подав заяву (адвоката чи законного представника) особи", ("адвоката чи законного представника",), (341,)),
+    (5286, "residenceInfoPartNamed", r"з дня отримання судом у порядку передбаченому частиною (\S+) цієї статті інформації про зареєстроване", ("восьмою",), (8,)),
+    (5334, "registryRequestPart", r"^(6) у разі якщо відповідачем у позовній заяві вказана фізична особа .* суд не пізніше двох днів з дня надходження позовної заяви до суду звертається до відповідного органу реєстрації", ("6",), (6,)),
+    (5340, "demographicRegisterPart", r"^(8) суддя з метою визначення підсудності може також користуватися даними єдиного державного демографічного реєстру$", ("8",), (8,)),
+    (4623, "orderResidenceInfoPartsNamed", r"у порядку передбаченому частинами (\S+) (\S+) статті 165 цього кодексу інформації про зареєс", ("п'ятою", "шостою"), (5, 6)),
+    (5916, "videoActsParagraphNamed", r"при цьому дії передбачені абзацом (\S+) частини (\S+) цієї статті здійснюються службовою особою такої установи$", ("другим", "третьої"), (2, 3)),
+    (5907, "videoActsPart", r"^(7) суд який забезпечує проведення відеоконференції перевіряє явку і встановлює особи тих хто з.?явився", ("7",), (7,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = []
 
-EXPECTED_COUNTS = {'reference': 429, 'selfReference': 423, 'pin': 23}
+EXPECTED_COUNTS = {'reference': 429, 'selfReference': 423, 'pin': 29}
 EXPECTED_TALLIES = {'byKind': {'article': 167, 'bareArticle': 26, 'other': 33, 'part': 147, 'point': 56},
  'notInForce': [],
  'anchorMissing': [],
@@ -109,6 +115,13 @@ EXTRA_LEAN = [
     "which part five asks for an advocate; article 341 speaks of «an advocate or a lawful representative». -/",
     "theorem psychiatric_care_is_among_the_advocate_points :",
     "    psychiatricPoint.all (advocateAlways.contains ·) = true ∧ advocateOrRepresentative = [341] := by",
+    "  decide",
+    "",
+    "/-- Article 187 names its part eight (the register) for the information the court asks for",
+    "under part six; article 212 names part three for the acts part seven describes. -/",
+    "theorem named_parts_differ_from_where_the_rule_stands :",
+    "    residenceInfoPartNamed ≠ registryRequestPart ∧ residenceInfoPartNamed = demographicRegisterPart ∧",
+    "      videoActsParagraphNamed.getLast? ≠ videoActsPart.head? := by",
     "  decide",
     "",
 ]
