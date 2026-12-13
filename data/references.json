@@ -10468,13 +10468,26 @@
       "values": [
         9
       ]
+    },
+    {
+      "line": 4602,
+      "name": "transferPart",
+      "words": [
+        "8",
+        "десяти"
+      ],
+      "values": [
+        8,
+        10
+      ]
     }
   ],
   "guards": [],
+  "blocks": [],
   "counts": {
     "reference": 429,
     "selfReference": 423,
-    "pin": 19
+    "pin": 20
   },
   "tallies": {
     "byKind": {

@@ -68,11 +68,12 @@ PINS = [
     (4617, "mayNotApplyAgain", r"^2 відмова у видачі судового наказу з підстав передбачених пунктами (3) (6) частини першої статті 165 цього кодексу унеможливлює",
      ("3", "6"), (3, 4, 5, 6)),
     (4605, "refusalOutsidePartOne", r"^(\d) у разі якщо отримана судом інформація не дає можливості встановити .* суд відмовляє у видачі судового наказу$", ("9",), (9,)),
+    (4602, "transferPart", r"^(\d) якщо за результатами розгляду отриманих судом відомостей про місцезнаходження боржника юридичної особи або фізичної особи підприємця буде встановлено що заява про видачу судового наказу не підсудна цьому суду суд не пізніше (\S+) днів з дня надходження заяви постановляє ухвалу про передачу заяви", ("8", "десяти"), (8, 10)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = []
 
-EXPECTED_COUNTS = {'reference': 429, 'selfReference': 423, 'pin': 19}
+EXPECTED_COUNTS = {'reference': 429, 'selfReference': 423, 'pin': 20}
 EXPECTED_TALLIES = {'byKind': {'article': 167, 'bareArticle': 26, 'other': 33, 'part': 147, 'point': 56},
  'notInForce': [],
  'anchorMissing': [],
@@ -94,6 +95,11 @@ EXTRA_LEAN = [
     "",
     "/-- Article 158 names part three of article 152; the term for the claim stands in part four. -/",
     "theorem claim_term_stands_in_another_part : claimTermPartNamed.head? = some 3 ∧ claimTermPart.head? = some 4 := by",
+    "  decide",
+    "",
+    "/-- A claim filed with the wrong court is refused under point 9 of part one of article 165 and",
+    "sent to the right court under part eight of the same article. -/",
+    "theorem wrong_court_is_named_twice : refusalPoint9 = [9] ∧ transferPart.head? = some 8 := by",
     "  decide",
     "",
 ]
@@ -446,6 +452,20 @@ def check_guards(lines: list[str]) -> list[dict]:
     return found
 
 
+def check_blocks(lines: list[str]) -> list[dict]:
+    """The body lines between two lines of the text, notes and anchors aside, are exactly the pinned ones."""
+    found: list[dict] = []
+    for name, first, last, expected in globals().get("BLOCKS", []):
+        hits = [
+            n for n in range(first, last + 1)
+            if lines[n - 1].strip() and not lines[n - 1].lstrip().startswith(">") and not ANCHOR_RE.match(lines[n - 1])
+        ]
+        if hits != list(expected):
+            raise ParseError(f"block {name}: lines {hits}")
+        found.append({"name": name, "lines": hits})
+    return found
+
+
 def tallies(data: dict) -> dict:
     return reference_tallies(data["references"], data["selfReferences"], data["duplicatePoints"])
 
@@ -616,6 +636,7 @@ def build(corpus: Path, skeleton: Path) -> dict:
         "duplicatePoints": parsed["duplicatePoints"],
         "pins": number_pins(lines),
         "guards": check_guards(lines),
+        "blocks": check_blocks(lines),
     }
     data["counts"] = {
         "reference": len(data["references"]),

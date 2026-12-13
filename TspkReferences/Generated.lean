@@ -914,6 +914,8 @@ def mayApplyAgain : List Nat := [1, 2, 201, 8, 9]
 def mayNotApplyAgain : List Nat := [3, 4, 5, 6]
 /-- Line 4605: 9. -/
 def refusalOutsidePartOne : List Nat := [9]
+/-- Line 4602: 8 / десяти. -/
+def transferPart : List Nat := [8, 10]
 
 theorem reference_count : references.length = 429 := rfl
 theorem self_reference_count : selfReferences.length = 423 := rfl
@@ -960,6 +962,11 @@ theorem ground_without_consequence :
 
 /-- Article 158 names part three of article 152; the term for the claim stands in part four. -/
 theorem claim_term_stands_in_another_part : claimTermPartNamed.head? = some 3 ∧ claimTermPart.head? = some 4 := by
+  decide
+
+/-- A claim filed with the wrong court is refused under point 9 of part one of article 165 and
+sent to the right court under part eight of the same article. -/
+theorem wrong_court_is_named_twice : refusalPoint9 = [9] ∧ transferPart.head? = some 8 := by
   decide
 
 end TspkReferences.Generated
