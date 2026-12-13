@@ -1,0 +1,6 @@
+name = "tspkReferences"
+version = "0.1.0"
+defaultTargets = ["TspkReferences"]
+
+[[lean_lib]]
+name = "TspkReferences"
